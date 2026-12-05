@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Flower Shop{% endblock %} · Bloom</title>
+
+    <!-- Bootstrap 5, Bootstrap Icons and fonts are stored in the project
+         (static/shop/vendor), so the site works without internet -->
+    <link href="{% static 'shop/vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'shop/vendor/icons/bootstrap-icons.min.css' %}" rel="stylesheet">
+    <link href="{% static 'shop/vendor/fonts/fonts.css' %}" rel="stylesheet">
+    <!-- Our own CSS (static file) -->
+    <link href="{% static 'shop/css/style.css' %}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    {% include "includes/_navbar.html" %}
+
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            {% include "includes/_messages.html" %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer py-4 mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span><i class="bi bi-flower1"></i> Bloom Flower Shop · Django course project</span>
+            <span>
+                <a href="{% url 'shop:api-bouquet-list' %}">REST API</a> ·
+                <a href="{% url 'admin:index' %}">Admin</a>
+            </span>
+        </div>
+    </footer>
+
+    <script src="{% static 'shop/vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

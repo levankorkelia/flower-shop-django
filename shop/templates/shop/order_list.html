@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h1 class="page-title mb-0">{% if user.is_staff %}All orders{% else %}My orders{% endif %}</h1>
+    <a href="{% url 'shop:order_create' %}" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New order</a>
+</div>
+
+{% if page_obj %}
+<div class="table-responsive card">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th>#</th>
+                {% if user.is_staff %}<th>Customer</th>{% endif %}
+                <th>Delivery date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in page_obj %}
+                <tr>
+                    <td>{{ order.pk }}</td>
+                    {% if user.is_staff %}<td>{{ order.customer.username }}</td>{% endif %}
+                    <td>{{ order.delivery_date|date:"d.m.Y" }}</td>
+                    <td>{{ order.items.all|length }}</td>
+                    <td>{{ order.total }} ₾</td>
+                    <td><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                    <td class="text-end"><a href="{{ order.get_absolute_url }}" class="btn btn-sm btn-outline-dark">Open</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include "includes/_pagination.html" %}
+{% else %}
+    <div class="alert alert-light">You have no orders yet. <a href="{% url 'shop:bouquet_list' %}">Choose a bouquet</a>.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,213 @@
+/* ================================================================
+   Bloom Flower Shop - our own styles on top of Bootstrap
+   ================================================================ */
+
+:root {
+    --cream: #faf6f0;
+    --paper: #ffffff;
+    --ink: #1f2a24;
+    --muted: #6b7570;
+    --leaf: #2f5d46;        /* main green */
+    --leaf-dark: #234836;
+    --rose: #c8506a;        /* accent */
+    --rose-soft: #f6e3e7;
+    --line: #e8e1d6;
+    --radius: 14px;
+
+    --bs-body-font-family: "Manrope", system-ui, sans-serif;
+    --bs-body-color: var(--ink);
+    --bs-link-color-rgb: 47, 93, 70;
+    --bs-link-hover-color-rgb: 35, 72, 54;
+}
+
+body {
+    background: var(--cream);
+}
+
+h1, h2, h3, .navbar-brand, .page-title, .section-title, .hero-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Navbar ---------- */
+.site-nav {
+    background: rgba(250, 246, 240, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+.site-nav .navbar-brand { color: var(--leaf); font-size: 1.5rem; }
+.site-nav .nav-link { color: var(--ink); font-weight: 500; }
+.site-nav .nav-link.active { color: var(--rose); }
+
+/* ---------- Buttons ---------- */
+.btn-brand {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--leaf);
+    --bs-btn-border-color: var(--leaf);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--leaf-dark);
+    --bs-btn-hover-border-color: var(--leaf-dark);
+    --bs-btn-active-bg: var(--leaf-dark);
+    --bs-btn-active-color: #fff;
+    font-weight: 600;
+}
+.btn { border-radius: 10px; }
+
+/* ---------- Hero banner (home page) ---------- */
+.hero-banner {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 3rem;
+    background-color: #fff;
+    background-size: cover;
+    background-position: left center;
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+.hero-banner-content {
+    position: relative;
+    max-width: 520px;
+}
+/* On small screens the text covers the flowers, so a white veil keeps it readable */
+@media (max-width: 991.98px) {
+    .hero-banner { padding: 2rem 1.5rem; min-height: 0; }
+    .hero-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, .78);
+    }
+}
+
+/* ---------- Hero text ---------- */
+.eyebrow {
+    color: var(--rose);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+}
+.bouquet-card { overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.bouquet-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(31, 42, 36, .08); }
+.bouquet-card .card-title a { color: var(--ink); }
+
+.bouquet-photo, .detail-photo {
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--rose-soft);
+    overflow: hidden;
+}
+.detail-photo { aspect-ratio: 1; }
+.bouquet-photo img, .detail-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+    color: var(--rose);
+    background: radial-gradient(circle at 50% 40%, #fff 0%, var(--rose-soft) 70%);
+}
+.detail-photo .photo-placeholder { font-size: 8rem; }
+
+.category-tag {
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--leaf);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.price { font-weight: 700; color: var(--ink); }
+
+.category-card { color: var(--ink); transition: border-color .2s ease; }
+.category-card:hover { border-color: var(--leaf); color: var(--ink); }
+
+/* ---------- Chips ---------- */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 500;
+}
+.chip span { color: var(--muted); font-size: .85em; }
+a.chip:hover { border-color: var(--leaf); color: var(--leaf); }
+
+/* ---------- Order status ---------- */
+.status {
+    display: inline-block;
+    padding: .2rem .7rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.status-new { background: #e7f0fb; color: #1d4f8a; }
+.status-confirmed { background: #fff3d6; color: #7a5600; }
+.status-delivered { background: #e3f3ea; color: var(--leaf-dark); }
+.status-cancelled { background: #eee; color: #555; }
+
+/* ---------- Forms ---------- */
+.form-card { box-shadow: 0 10px 30px rgba(31, 42, 36, .05); }
+.form-control, .form-select { border-radius: 10px; border-color: var(--line); }
+.form-control:focus, .form-select:focus {
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 .2rem rgba(47, 93, 70, .15);
+}
+
+/* Django's login / password forms do not add Bootstrap classes,
+   so their inputs get the same look here. */
+.auth-form input:not([type="hidden"]):not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    padding: .5rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+}
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 .2rem rgba(47, 93, 70, .15);
+}
+.auth-form .helptext, .auth-form ul { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Pagination ---------- */
+.pagination {
+    --bs-pagination-color: var(--leaf);
+    --bs-pagination-active-bg: var(--leaf);
+    --bs-pagination-active-border-color: var(--leaf);
+    --bs-pagination-hover-color: var(--leaf-dark);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+}
+.site-footer a { color: var(--leaf); }
+
+@media (prefers-reduced-motion: reduce) {
+    .bouquet-card, .bouquet-card:hover { transition: none; transform: none; }
+}

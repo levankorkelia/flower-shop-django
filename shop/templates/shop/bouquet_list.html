@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Bouquets{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h1 class="page-title mb-0">Bouquets</h1>
+    {% if user.is_staff %}
+        <a href="{% url 'shop:bouquet_create' %}" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New bouquet</a>
+    {% endif %}
+</div>
+
+<!-- Search form uses GET: the data goes into the URL (?q=...&category=...) -->
+<form method="get" class="row g-2 mb-4 filter-bar">
+    <div class="col-md-6">
+        <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search by name or description">
+    </div>
+    <div class="col-md-4">
+        <select name="category" class="form-select">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-dark">Search</button>
+    </div>
+</form>
+
+<p class="text-muted small">Found: {{ page_obj.paginator.count }}</p>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for bouquet in page_obj %}
+        <div class="col">{% include "includes/_bouquet_card.html" %}</div>
+    {% empty %}
+        <div class="col-12"><div class="alert alert-light">Nothing was found.</div></div>
+    {% endfor %}
+</div>
+
+{% include "includes/_pagination.html" %}
+{% endblock %}

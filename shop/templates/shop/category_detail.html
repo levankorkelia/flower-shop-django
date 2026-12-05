@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop:category_list' %}">Categories</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <h1 class="page-title">{{ category.name }}</h1>
+        {% if category.description %}<p class="text-muted mb-0">{{ category.description }}</p>{% endif %}
+    </div>
+    {% if user.is_staff %}
+        <div class="d-flex gap-2">
+            <a href="{% url 'shop:category_update' category.pk %}" class="btn btn-outline-dark"><i class="bi bi-pencil"></i> Edit</a>
+            <a href="{% url 'shop:category_delete' category.pk %}" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for bouquet in page_obj %}
+        <div class="col">{% include "includes/_bouquet_card.html" %}</div>
+    {% empty %}
+        <div class="col-12"><div class="alert alert-light">There are no bouquets in this category yet.</div></div>
+    {% endfor %}
+</div>
+
+{% include "includes/_pagination.html" %}
+{% endblock %}
